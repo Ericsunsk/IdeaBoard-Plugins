@@ -1,0 +1,107 @@
+{
+  "publisher": "ideaboard",
+  "id": "ideaboard/prompt",
+  "version": "1.0.0",
+  "title": "Prompt",
+  "compatibility": {
+    "sdk": "^0.2.0",
+    "host": ">=0.0.1",
+    "pluginApi": "^1.0.0"
+  },
+  "capabilities": [
+    "image-generation"
+  ],
+  "ports": [
+    {
+      "id": "references",
+      "direction": "input",
+      "type": "media",
+      "min": 0,
+      "max": 4
+    },
+    {
+      "id": "model-service",
+      "direction": "output",
+      "type": "text",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "id": "model-prompt",
+      "direction": "output",
+      "type": "text",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "id": "model-quantity",
+      "direction": "output",
+      "type": "number",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "id": "model-resolution",
+      "direction": "output",
+      "type": "text",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "id": "model-aspect-ratio",
+      "direction": "output",
+      "type": "text",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "id": "model-assets",
+      "direction": "output",
+      "type": "media",
+      "min": 0,
+      "max": 4
+    },
+    {
+      "id": "model-images",
+      "direction": "output",
+      "type": "media",
+      "min": 0,
+      "max": 4
+    },
+    {
+      "id": "prompt",
+      "direction": "output",
+      "type": "text",
+      "min": 1,
+      "max": 1
+    }
+  ],
+  "parameters": [
+    {
+      "id": "prompt",
+      "type": "text",
+      "title": "Prompt",
+      "default": ""
+    },
+    {
+      "id": "quantity",
+      "type": "number",
+      "title": "Images",
+      "default": 1
+    },
+    {
+      "id": "resolution",
+      "type": "text",
+      "title": "Resolution",
+      "default": "1k"
+    },
+    {
+      "id": "aspect-ratio",
+      "type": "text",
+      "title": "Aspect ratio",
+      "default": "auto"
+    }
+  ],
+  "stateVersion": 1,
+  "entry": "src/node.ts"
+}

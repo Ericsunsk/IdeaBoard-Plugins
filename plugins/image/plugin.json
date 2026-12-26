@@ -1,0 +1,41 @@
+{
+  "publisher": "ideaboard",
+  "id": "ideaboard/image",
+  "version": "1.0.0",
+  "title": "Image",
+  "compatibility": { "sdk": "^0.3.0", "host": ">=0.0.1", "pluginApi": "^1.0.0" },
+  "capabilities": [
+    "media-edit",
+    "image-generation",
+    "image-inpaint",
+    "image-cutout",
+    "image-render",
+    "image-variations",
+    "image-upscale",
+    "image-outpaint"
+  ],
+  "ports": [
+    { "id": "photo", "direction": "input", "type": "media", "min": 0, "max": 1 },
+    { "id": "reference", "direction": "input", "type": "media", "min": 0, "max": 1 },
+    { "id": "image", "direction": "output", "type": "media", "min": 0, "max": 1 },
+    { "id": "model-images", "direction": "output", "type": "media", "min": 0, "max": 32 },
+    { "id": "model-service", "direction": "output", "type": "text", "min": 0, "max": 1 },
+    { "id": "model-prompt", "direction": "output", "type": "text", "min": 0, "max": 1 },
+    { "id": "model-assets", "direction": "output", "type": "media", "min": 0, "max": 1 },
+    { "id": "model-quantity", "direction": "output", "type": "number", "min": 0, "max": 1 },
+    { "id": "model-resolution", "direction": "output", "type": "text", "min": 0, "max": 1 },
+    { "id": "model-strength", "direction": "output", "type": "number", "min": 0, "max": 1 }
+  ],
+  "parameters": [
+    { "id": "prompt", "title": "Prompt", "type": "text", "default": "" },
+    { "id": "output-count", "title": "Images", "type": "number", "default": 1 },
+    { "id": "output-resolution", "title": "Resolution", "type": "text", "default": "1k" },
+    { "id": "variation-strength", "title": "Variation strength", "type": "number", "default": 50 },
+    { "id": "upscale-scale", "title": "Upscale factor", "type": "number", "default": 2 },
+    { "id": "source-ratio", "title": "Source aspect ratio", "type": "number", "default": 1 },
+    { "id": "output-status", "title": "Output status", "type": "text", "default": "idle" }
+  ],
+  "stateVersion": 1,
+  "entry": "src/node.ts",
+  "uiEntry": "src/ui.ts"
+}

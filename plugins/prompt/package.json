@@ -1,0 +1,13 @@
+{
+  "name": "@ideaboard/prompt-plugin",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "ideaboard-plugin pack plugin.json prompt.plugin.json",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@ideaboard/sdk": "0.2.0"
+  }
+}

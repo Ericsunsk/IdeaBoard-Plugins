@@ -1,0 +1,132 @@
+{
+  "publisher": "ideaboard",
+  "id": "ideaboard/fusion",
+  "version": "1.0.0",
+  "title": "Fusion",
+  "compatibility": {
+    "sdk": "^0.2.0",
+    "host": ">=0.0.1",
+    "pluginApi": "^1.0.0"
+  },
+  "capabilities": [
+    "image-fusion"
+  ],
+  "ports": [
+    {
+      "id": "references",
+      "direction": "input",
+      "type": "media",
+      "min": 2,
+      "max": 4
+    },
+    {
+      "id": "prompt",
+      "direction": "input",
+      "type": "text",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "model-service",
+      "direction": "output",
+      "type": "text",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "id": "model-prompt",
+      "direction": "output",
+      "type": "text",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "id": "model-quantity",
+      "direction": "output",
+      "type": "number",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "id": "model-resolution",
+      "direction": "output",
+      "type": "text",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "id": "model-aspect-ratio",
+      "direction": "output",
+      "type": "text",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "id": "model-assets",
+      "direction": "output",
+      "type": "media",
+      "min": 2,
+      "max": 4
+    },
+    {
+      "id": "model-input-weights",
+      "direction": "output",
+      "type": "number",
+      "min": 2,
+      "max": 4
+    },
+    {
+      "id": "model-images",
+      "direction": "output",
+      "type": "media",
+      "min": 0,
+      "max": 4
+    }
+  ],
+  "parameters": [
+    {
+      "id": "prompt",
+      "title": "Prompt",
+      "type": "text",
+      "default": ""
+    },
+    {
+      "id": "quantity",
+      "title": "Images",
+      "type": "number",
+      "default": 1
+    },
+    {
+      "id": "resolution",
+      "title": "Resolution",
+      "type": "text",
+      "default": "1k"
+    },
+    {
+      "id": "aspect-ratio",
+      "title": "Aspect ratio",
+      "type": "text",
+      "default": "auto"
+    },
+    {
+      "id": "blend-x",
+      "title": "Horizontal blend (0–1)",
+      "type": "number",
+      "default": 0.5
+    },
+    {
+      "id": "blend-y",
+      "title": "Vertical blend (0–1)",
+      "type": "number",
+      "default": 0.5
+    },
+    {
+      "id": "blend-width",
+      "title": "Blend stage width",
+      "type": "number",
+      "default": 286
+    }
+  ],
+  "stateVersion": 1,
+  "entry": "src/node.ts"
+}

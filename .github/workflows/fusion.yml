@@ -1,0 +1,55 @@
+name: Fusion
+
+on:
+  pull_request:
+    paths:
+      - 'plugins/fusion/**'
+      - '.github/workflows/fusion.yml'
+  push:
+    tags:
+      - 'fusion-v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: plugins/fusion
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install
+      - run: npm run build
+      - run: npm test
+      - run: sha256sum fusion.plugin.json > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fusion
+          path: |
+            plugins/fusion/fusion.plugin.json
+            plugins/fusion/SHA256SUMS
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/fusion-v')
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: fusion
+      - name: Verify and publish the Fusion artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          sha256sum --check SHA256SUMS
+          test "$RELEASE_TAG" = "fusion-v$(jq -r .manifest.version fusion.plugin.json)"
+          gh release create "$RELEASE_TAG" fusion.plugin.json SHA256SUMS --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes

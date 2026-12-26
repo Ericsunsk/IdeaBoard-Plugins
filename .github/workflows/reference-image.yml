@@ -1,0 +1,33 @@
+name: Reference Image
+
+on:
+  pull_request:
+    paths:
+      - 'plugins/reference-image/**'
+      - '.github/workflows/reference-image.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: plugins/reference-image
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install
+      - run: npm run build
+      - run: npm test
+      - run: sha256sum reference-image.plugin.json > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reference-image
+          path: |
+            plugins/reference-image/reference-image.plugin.json
+            plugins/reference-image/SHA256SUMS

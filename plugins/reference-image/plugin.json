@@ -1,0 +1,15 @@
+{
+  "publisher": "ideaboard",
+  "id": "ideaboard/reference-image",
+  "version": "1.0.0",
+  "title": "Reference Image",
+  "compatibility": { "sdk": "^0.2.0", "host": ">=0.0.1", "pluginApi": "^1.0.0" },
+  "capabilities": [],
+  "ports": [
+    { "id": "photo", "direction": "input", "type": "media", "min": 0, "max": 1 },
+    { "id": "image", "direction": "output", "type": "media", "min": 0, "max": 1 }
+  ],
+  "parameters": [],
+  "stateVersion": 1,
+  "entry": "src/node.ts"
+}
